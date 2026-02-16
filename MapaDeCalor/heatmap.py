@@ -2,9 +2,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
-# =============================
 # CONFIG
-# =============================
 MODEL = YOLO("yolov8n.pt")
 VIDEO_SOURCE = 0
 
@@ -12,10 +10,7 @@ RADIUS = 55
 TIME_WEIGHT = 1.8
 SAVE_KEY = ord('s')
 
-
-# =============================
 # INIT
-# =============================
 cap = cv2.VideoCapture(VIDEO_SOURCE)
 
 ret, frame = cap.read()
@@ -26,9 +21,6 @@ h, w = frame.shape[:2]
 heatmap = np.zeros((h, w), dtype=np.float32)
 
 
-# =============================
-# LOOP
-# =============================
 while True:
 
     ret, frame = cap.read()
@@ -60,9 +52,8 @@ while True:
 
             cv2.rectangle(frame,(x1,y1),(x2,y2),(0,255,0),2)
 
-    # =============================
+  
     # HEATMAP VISUAL
-    # =============================
     blurred = cv2.GaussianBlur(heatmap, (51,51), 0)
 
     norm = cv2.normalize(blurred, None, 0, 255, cv2.NORM_MINMAX)
@@ -86,9 +77,6 @@ while True:
 
     key = cv2.waitKey(1)
 
-    # =============================
-    # SALVAR FOTO DO AMBIENTE + HEATMAP
-    # =============================
     if key == SAVE_KEY:
 
         base = frame.copy()
@@ -105,3 +93,4 @@ while True:
 
 cap.release()
 cv2.destroyAllWindows()
+
